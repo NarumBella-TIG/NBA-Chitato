@@ -64,6 +64,15 @@
     <string name="kategori_upah">Upah Panen</string>
     <string name="kategori_alat">Alat Kebun</string>
     <string name="label_riwayat">Transaksi terakhir</string>
+    <string name="riwayat_kosong">Belum ada transaksi. Ketuk salah satu kategori di atas untuk mencatat.</string>
+    <string name="jenis_pemasukan">PEMASUKAN</string>
+    <string name="jenis_pengeluaran">PENGELUARAN</string>
+    <string name="hint_judul_transaksi">Keterangan</string>
+    <string name="helper_judul_transaksi">Contoh: Jual TBS 1,2 ton</string>
+    <string name="hint_pihak_transaksi">Pihak</string>
+    <string name="helper_pihak_transaksi">Contoh: PT Sawit Jaya, Pak Udin</string>
+    <string name="hint_nominal_transaksi">Nominal</string>
+    <string name="tombol_simpan_transaksi">Simpan Transaksi</string>
     <string name="riwayat1_judul">Jual TBS 1,2 ton</string>
     <string name="riwayat1_ket">14 Okt · Dana Kebun</string>
     <string name="riwayat1_nominal">+Rp3.780.000</string>
