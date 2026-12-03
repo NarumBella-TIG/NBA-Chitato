@@ -148,17 +148,31 @@
 
     </com.google.android.material.chip.ChipGroup>
 
-    <ListView
-        android:id="@+id/listTransaksi"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvTransaksi"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
         android:background="@color/white"
-        android:divider="@color/krem_kartu"
-        android:dividerHeight="1dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/chipGroupFilter" />
+
+    <TextView
+        android:id="@+id/textKosong"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="40dp"
+        android:layout_marginTop="48dp"
+        android:fontFamily="@font/plus_jakarta_sans_regular"
+        android:gravity="center"
+        android:text="@string/riwayat_kosong"
+        android:textColor="@color/abu_teks"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/rvTransaksi" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
