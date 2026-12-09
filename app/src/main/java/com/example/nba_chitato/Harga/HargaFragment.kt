@@ -1,5 +1,6 @@
 package com.example.nba_chitato.Harga
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,21 +9,20 @@ import android.widget.SimpleAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.example.nba_chitato.Data.Api.SupabaseApiClient
+import com.example.nba_chitato.Data.Model.HargaPupukModel
 import com.example.nba_chitato.databinding.FragmentHargaBinding
+import com.example.nba_chitato.formatRupiah
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class HargaFragment : Fragment() {
     private var _binding: FragmentHargaBinding? = null
     private val binding get() = _binding!!
 
-    // Data harga pupuk: title = nama pupuk, desc = harga per karung
-    private val hargaPupuk = listOf(
-        mapOf("title" to "NPK", "desc" to "Rp380.000 per karung 50 kg"),
-        mapOf("title" to "Urea", "desc" to "Rp290.000 per karung 50 kg"),
-        mapOf("title" to "KCl", "desc" to "Rp350.000 per karung 50 kg"),
-        mapOf("title" to "Dolomit", "desc" to "Rp75.000 per karung 50 kg"),
-        mapOf("title" to "TSP", "desc" to "Rp320.000 per karung 50 kg"),
-        mapOf("title" to "Borate", "desc" to "Rp45.000 per kg")
-    )
+    // Data harga pupuk dari tabel harga_pupuk di Supabase
+    private val daftarPupuk = mutableListOf<HargaPupukModel>()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -38,19 +38,89 @@ class HargaFragment : Fragment() {
             title = "Harga TBS dan Pupuk"
         }
 
+        // FAB untuk menambah harga pupuk baru
+        binding.fabTambahPupuk.setOnClickListener {
+            startActivity(Intent(requireContext(), HargaPupukFormActivity::class.java))
+        }
+
+        // Ketuk item: buka form ubah
+        binding.listHargaPupuk.setOnItemClickListener { _, _, position, _ ->
+            val pupuk = daftarPupuk[position]
+            val intent = Intent(requireContext(), HargaPupukFormActivity::class.java)
+            intent.putExtra("id", pupuk.id)
+            intent.putExtra("nama", pupuk.nama)
+            intent.putExtra("harga", pupuk.harga)
+            intent.putExtra("satuan", pupuk.satuan)
+            startActivity(intent)
+        }
+
+        // Tekan lama item: hapus
+        binding.listHargaPupuk.setOnItemLongClickListener { _, _, position, _ ->
+            val pupuk = daftarPupuk[position]
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Hapus Harga Pupuk")
+                .setMessage("Yakin ingin menghapus harga " + pupuk.nama + "?")
+                .setPositiveButton("Ya") { dialog, _ ->
+                    deletePupuk(pupuk)
+                    dialog.dismiss()
+                }
+                .setNegativeButton("Batal") { dialog, _ ->
+                    dialog.dismiss()
+                }
+                .show()
+            true
+        }
+    }
+
+    // Data diambil ulang setiap halaman tampil, termasuk setelah form ditutup
+    override fun onResume() {
+        super.onResume()
+        fetchPupuk()
+    }
+
+    // READ: GET /harga_pupuk
+    private fun fetchPupuk() {
+        lifecycleScope.launch {
+            try {
+                val data = SupabaseApiClient.apiService.getHargaPupuk()
+                daftarPupuk.clear()
+                daftarPupuk.addAll(data)
+                tampilkan()
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Gagal memuat harga pupuk dari server", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun tampilkan() {
         // ListView dengan SimpleAdapter dan layout bawaan simple_list_item_2
+        val isi = daftarPupuk.map {
+            mapOf("title" to it.nama, "desc" to formatRupiah(it.harga) + " " + it.satuan)
+        }
         val adapter = SimpleAdapter(
             requireContext(),
-            hargaPupuk,
+            isi,
             android.R.layout.simple_list_item_2,
             arrayOf("title", "desc"),
             intArrayOf(android.R.id.text1, android.R.id.text2)
         )
         binding.listHargaPupuk.adapter = adapter
+    }
 
-        binding.listHargaPupuk.setOnItemClickListener { _, _, position, _ ->
-            val pupuk = hargaPupuk[position]
-            Toast.makeText(requireContext(), "${pupuk["title"]}: ${pupuk["desc"]}", Toast.LENGTH_SHORT).show()
+    // DELETE: DELETE /harga_pupuk?id=eq.<id>
+    private fun deletePupuk(pupuk: HargaPupukModel) {
+        lifecycleScope.launch {
+            try {
+                val response = SupabaseApiClient.apiService.hapusHargaPupuk("eq." + pupuk.id)
+                if (response.isSuccessful) {
+                    Toast.makeText(requireContext(), "Harga " + pupuk.nama + " dihapus", Toast.LENGTH_SHORT).show()
+                    fetchPupuk()
+                } else {
+                    Toast.makeText(requireContext(), "Gagal menghapus (kode " + response.code() + ")", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Tidak bisa terhubung ke server", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
