@@ -73,6 +73,13 @@
     <string name="helper_pihak_transaksi">Contoh: PT Sawit Jaya, Pak Udin</string>
     <string name="hint_nominal_transaksi">Nominal</string>
     <string name="tombol_simpan_transaksi">Simpan Transaksi</string>
+    <string name="tombol_simpan_perubahan">Simpan Perubahan</string>
+    <string name="hint_nama_pupuk">Nama pupuk</string>
+    <string name="helper_nama_pupuk">Contoh: NPK, Urea, KCl</string>
+    <string name="hint_harga_pupuk">Harga</string>
+    <string name="hint_satuan_pupuk">Satuan</string>
+    <string name="helper_satuan_pupuk">Contoh: per karung 50 kg</string>
+    <string name="tombol_simpan_pupuk">Simpan Harga</string>
     <string name="riwayat1_judul">Jual TBS 1,2 ton</string>
     <string name="riwayat1_ket">14 Okt · Dana Kebun</string>
     <string name="riwayat1_nominal">+Rp3.780.000</string>
@@ -93,7 +100,7 @@
     <string name="harga_npk">Rp380.000</string>
     <string name="harga_urea">Rp290.000</string>
     <string name="harga_kcl">Rp350.000</string>
-    <string name="catatan_harga">Data contoh, belum terhubung ke server harga.</string>
+    <string name="catatan_harga">Data dari Supabase. Ketuk untuk ubah, tekan lama untuk hapus.</string>
     <string name="label_lainnya">Pengaturan dan informasi</string>
 
     <!-- Registrasi dengan Gmail -->

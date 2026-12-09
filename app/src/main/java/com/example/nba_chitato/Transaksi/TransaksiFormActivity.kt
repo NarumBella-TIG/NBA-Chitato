@@ -8,8 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import com.example.nba_chitato.Data.AppDatabase
-import com.example.nba_chitato.Data.Entity.TransaksiEntity
+import com.example.nba_chitato.Data.Api.SupabaseApiClient
+import com.example.nba_chitato.Data.Model.TransaksiModel
 import com.example.nba_chitato.R
 import com.example.nba_chitato.databinding.ActivityTransaksiFormBinding
 import kotlinx.coroutines.launch
@@ -17,7 +17,6 @@ import kotlinx.coroutines.launch
 class TransaksiFormActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityTransaksiFormBinding
-    private lateinit var db: AppDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,6 +29,10 @@ class TransaksiFormActivity : AppCompatActivity() {
             insets
         }
 
+        // id dikirim hanya saat mengubah transaksi; -1 berarti transaksi baru
+        val id = intent.getLongExtra("id", -1L)
+        val modeUbah = id != -1L
+
         // Kategori dikirim dari tombol di halaman Transaksi
         val kategori = intent.getStringExtra("kategori") ?: getString(R.string.kategori_jual_tbs)
         // Jual TBS = uang masuk, kategori lain = uang keluar
@@ -38,7 +41,7 @@ class TransaksiFormActivity : AppCompatActivity() {
         /** Toolbar **/
         setSupportActionBar(binding.toolbar)
         supportActionBar?.apply {
-            title = "Catat " + kategori
+            title = if (modeUbah) "Ubah Transaksi" else "Catat " + kategori
             setDisplayHomeAsUpEnabled(true)
             setHomeAsUpIndicator(R.drawable.ic_arrow_back)
         }
@@ -47,10 +50,16 @@ class TransaksiFormActivity : AppCompatActivity() {
             binding.textJenis.text = getString(R.string.jenis_pemasukan)
             binding.textJenis.setTextColor(getColor(R.color.hijau_daun))
         }
-        binding.etJudul.setText(kategori)
 
-        /** Inisialisasi DB **/
-        db = AppDatabase.getInstance(this)
+        if (modeUbah) {
+            // Isi form dengan data lama
+            binding.etJudul.setText(intent.getStringExtra("judul"))
+            binding.etPihak.setText(intent.getStringExtra("pihak"))
+            binding.etNominal.setText(intent.getLongExtra("nominal", 0L).toString())
+            binding.btnSimpan.text = getString(R.string.tombol_simpan_perubahan)
+        } else {
+            binding.etJudul.setText(kategori)
+        }
 
         binding.btnSimpan.setOnClickListener {
             val judul = binding.etJudul.text.toString().trim()
@@ -58,23 +67,42 @@ class TransaksiFormActivity : AppCompatActivity() {
             val teksNominal = binding.etNominal.text.toString()
 
             if (judul.isNotBlank() && pihak.isNotBlank() && teksNominal.isNotBlank() && teksNominal.toLong() > 0) {
-                /** Penggunaan Coroutine dalam melakukan insert data **/
-                lifecycleScope.launch {
-                    val transaksi = TransaksiEntity(
-                        judul = judul,
-                        pihak = pihak,
-                        nominal = teksNominal.toLong(),
-                        jenis = jenis,
-                        kategori = kategori,
-                        createdAt = System.currentTimeMillis()
-                    )
-                    db.transaksiDao().insert(transaksi)
-                    Toast.makeText(this@TransaksiFormActivity, "Transaksi tersimpan", Toast.LENGTH_SHORT).show()
-                    finish()
-                }
+                val transaksi = TransaksiModel(
+                    judul = judul,
+                    pihak = pihak,
+                    nominal = teksNominal.toLong(),
+                    jenis = jenis,
+                    kategori = kategori
+                )
+                simpan(modeUbah, id, transaksi)
             } else {
                 Toast.makeText(this, "Isi semua kolom!", Toast.LENGTH_SHORT).show()
             }
+        }
+    }
+
+    // CREATE: POST /transaksi, UPDATE: PATCH /transaksi?id=eq.<id>
+    private fun simpan(modeUbah: Boolean, id: Long, transaksi: TransaksiModel) {
+        binding.btnSimpan.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                val response = if (modeUbah) {
+                    SupabaseApiClient.apiService.ubahTransaksi("eq.$id", transaksi)
+                } else {
+                    SupabaseApiClient.apiService.tambahTransaksi(transaksi)
+                }
+
+                if (response.isSuccessful) {
+                    val pesan = if (modeUbah) "Transaksi diperbarui" else "Transaksi tersimpan"
+                    Toast.makeText(this@TransaksiFormActivity, pesan, Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    Toast.makeText(this@TransaksiFormActivity, "Gagal menyimpan (kode " + response.code() + ")", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(this@TransaksiFormActivity, "Tidak bisa terhubung ke server", Toast.LENGTH_SHORT).show()
+            }
+            binding.btnSimpan.isEnabled = true
         }
     }
 

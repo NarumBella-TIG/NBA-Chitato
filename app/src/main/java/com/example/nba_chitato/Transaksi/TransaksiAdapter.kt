@@ -4,22 +4,22 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.nba_chitato.Data.Entity.TransaksiEntity
+import com.example.nba_chitato.Data.Model.TransaksiModel
 import com.example.nba_chitato.R
 import com.example.nba_chitato.databinding.ItemTransaksiBinding
 import com.example.nba_chitato.formatRupiah
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 
 class TransaksiAdapter(
-    private val transaksi: List<TransaksiEntity>,
+    private val transaksi: List<TransaksiModel>,
     private val transaksiFragment: TransaksiFragment
 ) : RecyclerView.Adapter<TransaksiAdapter.TransaksiViewHolder>() {
 
-    private val formatTanggal = SimpleDateFormat("d MMM", Locale("id", "ID"))
+    // created_at dari Supabase berformat 2026-12-09T10:21:33, tampil jadi "9 Des"
+    private val formatAsal = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+    private val formatTampil = SimpleDateFormat("d MMM", Locale("id", "ID"))
 
     inner class TransaksiViewHolder(val binding: ItemTransaksiBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -40,7 +40,7 @@ class TransaksiAdapter(
             .into(holder.binding.imgFoto)
 
         holder.binding.textJudul.text = data.judul
-        holder.binding.textKeterangan.text = formatTanggal.format(Date(data.createdAt)) + " · " + data.pihak
+        holder.binding.textKeterangan.text = tanggal(data.created_at) + " · " + data.pihak
 
         // Pemasukan hijau dengan tanda +, pengeluaran merah dengan tanda -
         if (data.jenis == "masuk") {
@@ -51,8 +51,9 @@ class TransaksiAdapter(
             holder.binding.textNominal.setTextColor(context.getColor(R.color.merah_tbs))
         }
 
+        // Ketuk item untuk mengubah transaksi
         holder.itemView.setOnClickListener {
-            Snackbar.make(holder.itemView, data.judul + " (" + data.kategori + ")", Snackbar.LENGTH_SHORT).show()
+            transaksiFragment.bukaFormUbah(data)
         }
 
         holder.binding.btnDelete.setOnClickListener {
@@ -71,4 +72,10 @@ class TransaksiAdapter(
     }
 
     override fun getItemCount(): Int = transaksi.size
+
+    private fun tanggal(createdAt: String?): String {
+        if (createdAt == null || createdAt.length < 10) return ""
+        val date = formatAsal.parse(createdAt.substring(0, 10)) ?: return ""
+        return formatTampil.format(date)
+    }
 }
