@@ -7,9 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.nba_chitato.Data.Api.SupabaseApiClient
+import com.example.nba_chitato.Data.Model.UserModel
 import com.example.nba_chitato.R
 import com.example.nba_chitato.databinding.ActivityRegisterBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -50,19 +54,29 @@ class RegisterActivity : AppCompatActivity() {
             } else if (password.length < 6) {
                 tampilkanError("Registrasi Gagal", "Password minimal 6 karakter")
             } else {
-                // Simpan di SharedPreferences terpisah supaya tidak terhapus saat Keluar
-                val dataRegistrasi = getSharedPreferences("data_registrasi", MODE_PRIVATE)
-                val editor = dataRegistrasi.edit()
-                editor.putString("nama", nama)
-                editor.putString("email", email)
-                editor.putString("username", username)
-                editor.putString("password", password)
-                editor.apply()
+                // Insert akun baru ke tabel users di Supabase (POST)
+                binding.btnDaftar.isEnabled = false
+                lifecycleScope.launch {
+                    try {
+                        val user = UserModel(nama = nama, email = email, username = username, password = password)
+                        val response = SupabaseApiClient.apiService.register(user)
 
-                val intent = Intent(this, RegisterSuccessActivity::class.java)
-                intent.putExtra("nama", nama)
-                startActivity(intent)
-                finish()
+                        if (response.isSuccessful) {
+                            val intent = Intent(this@RegisterActivity, RegisterSuccessActivity::class.java)
+                            intent.putExtra("nama", nama)
+                            startActivity(intent)
+                            finish()
+                        } else if (response.code() == 409) {
+                            // 409 Conflict: username sudah ada (kolom username unique)
+                            tampilkanError("Registrasi Gagal", "Username sudah dipakai, coba yang lain")
+                        } else {
+                            tampilkanError("Registrasi Gagal", "Server menolak data (kode " + response.code() + ")")
+                        }
+                    } catch (e: Exception) {
+                        tampilkanError("Registrasi Gagal", "Tidak bisa terhubung ke server. Periksa koneksi internet.")
+                    }
+                    binding.btnDaftar.isEnabled = true
+                }
             }
         }
     }

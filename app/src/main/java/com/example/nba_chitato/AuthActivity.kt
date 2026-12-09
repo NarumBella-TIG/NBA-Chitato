@@ -6,9 +6,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.nba_chitato.Data.Api.SupabaseApiClient
 import com.example.nba_chitato.Registrasi.InputEmailActivity
 import com.example.nba_chitato.databinding.ActivityAuthBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class AuthActivity : AppCompatActivity() {
 
@@ -25,39 +28,31 @@ class AuthActivity : AppCompatActivity() {
             insets
         }
 
-        val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-
         binding.btnLogin.setOnClickListener {
             val username = binding.inputUsername.text.toString()
             val password = binding.inputPassword.text.toString()
 
-            // Data akun hasil registrasi Gmail
-            val dataRegistrasi = getSharedPreferences("data_registrasi", MODE_PRIVATE)
-            val usernameTerdaftar = dataRegistrasi.getString("username", "")
-            val passwordTerdaftar = dataRegistrasi.getString("password", "")
-
             // Aturan 1: username = password (dari P6)
             val aturan1 = username.isNotEmpty() && username == password
-            // Aturan 2: cocok dengan akun yang sudah didaftarkan
-            val aturan2 = username.isNotEmpty() && username == usernameTerdaftar && password == passwordTerdaftar
 
-            if (aturan1 || aturan2) {
-                val editor = sharedPref.edit()
-                editor.putBoolean("isLogin", true)
-                editor.putString("username", username)
-                editor.apply()
-
-                val intent = Intent(this, BaseActivity::class.java)
-                startActivity(intent)
-                finish()
+            if (aturan1) {
+                masuk(username)
+            } else if (username.isEmpty() || password.isEmpty()) {
+                loginGagal("Silahkan coba lagi")
             } else {
-                MaterialAlertDialogBuilder(this)
-                    .setTitle("Login Gagal")
-                    .setMessage("Silahkan coba lagi")
-                    .setPositiveButton("OK") { dialog, _ ->
-                        dialog.dismiss()
+                // Aturan 2: cocok dengan akun di tabel users Supabase (GET dengan filter eq)
+                lifecycleScope.launch {
+                    try {
+                        val hasil = SupabaseApiClient.apiService.login("eq.$username", "eq.$password")
+                        if (hasil.isNotEmpty()) {
+                            masuk(username)
+                        } else {
+                            loginGagal("Silahkan coba lagi")
+                        }
+                    } catch (e: Exception) {
+                        loginGagal("Tidak bisa terhubung ke server. Periksa koneksi internet.")
                     }
-                    .show()
+                }
             }
         }
 
@@ -66,5 +61,28 @@ class AuthActivity : AppCompatActivity() {
             val intent = Intent(this, InputEmailActivity::class.java)
             startActivity(intent)
         }
+    }
+
+    // Simpan status login lalu buka Beranda
+    private fun masuk(username: String) {
+        val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
+        val editor = sharedPref.edit()
+        editor.putBoolean("isLogin", true)
+        editor.putString("username", username)
+        editor.apply()
+
+        val intent = Intent(this, BaseActivity::class.java)
+        startActivity(intent)
+        finish()
+    }
+
+    private fun loginGagal(pesan: String) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Login Gagal")
+            .setMessage(pesan)
+            .setPositiveButton("OK") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
     }
 }
