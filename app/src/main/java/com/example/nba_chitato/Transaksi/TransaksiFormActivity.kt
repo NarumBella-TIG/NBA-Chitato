@@ -58,7 +58,13 @@ class TransaksiFormActivity : AppCompatActivity() {
             binding.etNominal.setText(intent.getLongExtra("nominal", 0L).toString())
             binding.btnSimpan.text = getString(R.string.tombol_simpan_perubahan)
         } else {
-            binding.etJudul.setText(kategori)
+            // Dari hasil scan QR nota, judul, pihak, dan nominal ikut dikirim
+            binding.etJudul.setText(intent.getStringExtra("judul") ?: kategori)
+            binding.etPihak.setText(intent.getStringExtra("pihak"))
+            val nominal = intent.getLongExtra("nominal", 0L)
+            if (nominal > 0) {
+                binding.etNominal.setText(nominal.toString())
+            }
         }
 
         binding.btnSimpan.setOnClickListener {

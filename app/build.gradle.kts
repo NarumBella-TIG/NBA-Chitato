@@ -56,6 +56,11 @@ dependencies {
     // ZXing untuk membuat QR Code (P14)
     implementation("com.google.zxing:core:3.5.2")
 
+    // CameraX + ML Kit untuk scan QR Code (P14), versi yang mendukung halaman memori 16 KB
+    implementation("androidx.camera:camera-camera2:1.4.2")
+    implementation("androidx.camera:camera-lifecycle:1.4.2")
+    implementation("androidx.camera:camera-view:1.4.2")
+    implementation("com.google.mlkit:barcode-scanning:17.3.0")
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
