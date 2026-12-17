@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
+import com.example.nba_chitato.Nota.NotaActivity
 import com.example.nba_chitato.R
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.example.nba_chitato.databinding.FragmentBerandaBinding
@@ -65,6 +66,12 @@ class BerandaFragment : Fragment() {
         }
         binding.btnMenuHarga.setOnClickListener {
             bottomNav.selectedItemId = R.id.harga
+        }
+
+        // Halaman Nota & QR (kamera, scan, dan buat QR)
+        binding.btnMenuNota.setOnClickListener {
+            val intent = Intent(requireContext(), NotaActivity::class.java)
+            startActivity(intent)
         }
 
         // RecyclerView tips kebun dengan GridLayoutManager 2 kolom

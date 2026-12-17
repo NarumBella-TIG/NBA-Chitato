@@ -144,4 +144,15 @@
     <!-- OnBoarding (P11) -->
     <string name="tombol_lewati">Lewati</string>
     <string name="tombol_mulai">Mulai Sekarang</string>
+
+    <!-- Nota dan QR (P14) -->
+    <string name="menu_nota">Nota &amp; QR</string>
+    <string name="label_foto_nota">Foto nota timbang</string>
+    <string name="ket_foto_nota">Foto tersimpan di Galeri, folder PalmSys</string>
+    <string name="tombol_foto">Ambil Foto</string>
+    <string name="hint_penerbit_nota">Nama pengepul atau pabrik</string>
+    <string name="tombol_buat_qr">Buat QR Nota</string>
+    <string name="ket_qr">Petani memindai QR ini untuk mencatat penjualan</string>
+    <string name="petunjuk_scan">Arahkan kamera ke QR nota</string>
+    <string name="tombol_catat_nota">Catat ke Transaksi</string>
 </resources>

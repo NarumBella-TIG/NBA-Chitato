@@ -222,6 +222,25 @@
                     app:strokeColor="@color/krem_kartu"
                     app:strokeWidth="1dp" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMenuNota"
+                    android:layout_height="64dp"
+                    android:backgroundTint="@color/white"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                    android:text="@string/menu_nota"
+                    android:textAllCaps="false"
+                    android:textColor="@color/hijau_pelepah"
+                    android:textSize="14sp"
+                    app:cornerRadius="16dp"
+                    app:icon="@drawable/ic_qr_scan"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/emas_koin"
+                    app:layout_columnSpan="2"
+                    app:layout_columnWeight="1"
+                    app:layout_gravity="fill_horizontal"
+                    app:strokeColor="@color/krem_kartu"
+                    app:strokeWidth="1dp" />
+
             </androidx.gridlayout.widget.GridLayout>
 
             <TextView
