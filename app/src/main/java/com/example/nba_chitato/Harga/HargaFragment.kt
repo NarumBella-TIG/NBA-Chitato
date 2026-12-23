@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.nba_chitato.Data.Api.SupabaseApiClient
 import com.example.nba_chitato.Data.Model.HargaPupukModel
+import com.example.nba_chitato.R
 import com.example.nba_chitato.databinding.FragmentHargaBinding
 import com.example.nba_chitato.formatRupiah
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -36,6 +37,13 @@ class HargaFragment : Fragment() {
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
         (requireActivity() as AppCompatActivity).supportActionBar?.apply {
             title = "Harga TBS dan Pupuk"
+        }
+
+        // Harga TBS per kg diambil dari integers.xml, sama dengan yang dipakai Kalkulator
+        val hargaTbs = resources.getInteger(R.integer.harga_tbs_per_kg).toLong()
+        binding.textHargaTbs.text = formatRupiah(hargaTbs) + " / kg"
+        binding.btnHitungTbs.setOnClickListener {
+            startActivity(Intent(requireContext(), KalkulatorActivity::class.java))
         }
 
         // FAB untuk menambah harga pupuk baru

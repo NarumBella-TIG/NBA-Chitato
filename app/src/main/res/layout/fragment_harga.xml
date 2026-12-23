@@ -71,6 +71,23 @@
                 android:textSize="13sp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/textHargaTbs" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHitungTbs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/emas_koin"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/tombol_hitung_tbs"
+                android:textColor="@color/hijau_pelepah"
+                android:textSize="13sp"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_kalkulator"
+                app:iconGravity="textStart"
+                app:iconTint="@color/hijau_pelepah"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textNaikTbs" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Harga TBS minggu ini, dipakai halaman Harga dan Kalkulator -->
+    <integer name="harga_tbs_per_kg">3150</integer>
+</resources>

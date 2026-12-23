@@ -167,4 +167,16 @@
     <string name="laporan_kosong">Belum ada transaksi pada periode ini.</string>
     <string name="aksi_bagikan">Bagikan</string>
     <string name="aksi_muat_ulang">Muat ulang</string>
+
+    <!-- P15: Kalkulator Jual TBS -->
+    <string name="menu_kalkulator">Kalkulator</string>
+    <string name="judul_kalkulator">Kalkulator Jual TBS</string>
+    <string name="ket_kalkulator">Perkiraan uang yang diterima dari satu kali jual TBS</string>
+    <string name="hint_berat">Berat kotor</string>
+    <string name="hint_potongan">Potongan sortasi</string>
+    <string name="helper_potongan">Isi 0 kalau tidak ada potongan</string>
+    <string name="hint_harga_tbs">Harga TBS</string>
+    <string name="tombol_hitung">Hitung</string>
+    <string name="label_diterima">Perkiraan diterima</string>
+    <string name="tombol_hitung_tbs">Hitung Hasil Jual</string>
 </resources>

@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
+import com.example.nba_chitato.Harga.KalkulatorActivity
 import com.example.nba_chitato.Laporan.LaporanActivity
 import com.example.nba_chitato.Nota.NotaActivity
 import com.example.nba_chitato.R
@@ -69,9 +70,13 @@ class BerandaFragment : Fragment() {
             bottomNav.selectedItemId = R.id.harga
         }
 
-        // Halaman Laporan Keuangan
+        // Halaman Laporan Keuangan dan Kalkulator Jual TBS
         binding.btnMenuLaporan.setOnClickListener {
             val intent = Intent(requireContext(), LaporanActivity::class.java)
+            startActivity(intent)
+        }
+        binding.btnMenuKalkulator.setOnClickListener {
+            val intent = Intent(requireContext(), KalkulatorActivity::class.java)
             startActivity(intent)
         }
 

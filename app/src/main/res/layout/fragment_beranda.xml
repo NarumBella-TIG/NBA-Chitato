@@ -223,6 +223,24 @@
                     app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMenuKalkulator"
+                    android:layout_height="64dp"
+                    android:backgroundTint="@color/white"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                    android:text="@string/menu_kalkulator"
+                    android:textAllCaps="false"
+                    android:textColor="@color/hijau_pelepah"
+                    android:textSize="14sp"
+                    app:cornerRadius="16dp"
+                    app:icon="@drawable/ic_kalkulator"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/emas_koin"
+                    app:layout_columnWeight="1"
+                    app:layout_gravity="fill_horizontal"
+                    app:strokeColor="@color/krem_kartu"
+                    app:strokeWidth="1dp" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnBagikan"
                     android:layout_height="64dp"
                     android:backgroundTint="@color/white"
