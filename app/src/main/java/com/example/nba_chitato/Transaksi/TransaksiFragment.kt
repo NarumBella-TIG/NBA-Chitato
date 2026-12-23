@@ -15,6 +15,7 @@ import com.example.nba_chitato.Data.Api.SupabaseApiClient
 import com.example.nba_chitato.Data.Model.TransaksiModel
 import com.example.nba_chitato.R
 import com.example.nba_chitato.databinding.FragmentTransaksiBinding
+import com.example.nba_chitato.usernameLogin
 import kotlinx.coroutines.launch
 
 class TransaksiFragment : Fragment() {
@@ -82,11 +83,12 @@ class TransaksiFragment : Fragment() {
         startActivity(intent)
     }
 
-    // READ: GET /transaksi
+    // READ: GET /transaksi?username=eq.<username>
     private fun fetchTransaksi() {
         lifecycleScope.launch {
             try {
-                val data = SupabaseApiClient.apiService.getTransaksi()
+                // Hanya transaksi milik akun yang sedang login
+                val data = SupabaseApiClient.apiService.getTransaksi("eq." + usernameLogin(requireContext()))
                 semuaTransaksi.clear()
                 semuaTransaksi.addAll(data)
                 terapkanFilter()

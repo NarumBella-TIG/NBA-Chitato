@@ -18,6 +18,7 @@ import com.example.nba_chitato.R
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.example.nba_chitato.databinding.FragmentBerandaBinding
 import com.example.nba_chitato.formatRupiah
+import com.example.nba_chitato.usernameLogin
 
 class BerandaFragment : Fragment() {
     private var _binding: FragmentBerandaBinding? = null
@@ -45,14 +46,12 @@ class BerandaFragment : Fragment() {
             title = "Beranda"
         }
 
-        val sharedPref = requireContext().getSharedPreferences("user_pref", MODE_PRIVATE)
-
         // Sapaan memakai username yang disimpan saat login
-        val username = sharedPref.getString("username", "")
+        val username = usernameLogin(requireContext())
         binding.textHalo.text = "Halo, $username"
 
         // Saldo tiap kantong (sama dengan yang dipakai menu Kantong)
-        val dataKantong = requireContext().getSharedPreferences("data_kantong", MODE_PRIVATE)
+        val dataKantong = requireContext().getSharedPreferences("data_kantong_$username", MODE_PRIVATE)
         val kebun = dataKantong.getLong("kebun", 8200000)
         val pupuk = dataKantong.getLong("pupuk", 2750000)
         val replanting = dataKantong.getLong("replanting", 1500000)

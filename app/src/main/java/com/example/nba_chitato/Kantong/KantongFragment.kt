@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment
 import com.example.nba_chitato.databinding.BottomSheetTransferBinding
 import com.example.nba_chitato.databinding.FragmentKantongBinding
 import com.example.nba_chitato.formatRupiah
+import com.example.nba_chitato.usernameLogin
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
 class KantongFragment : Fragment() {
@@ -39,8 +40,9 @@ class KantongFragment : Fragment() {
             title = "Kantong"
         }
 
-        // Saldo kantong disimpan di SharedPreferences supaya hasil transfer tidak hilang
-        dataKantong = requireContext().getSharedPreferences("data_kantong", MODE_PRIVATE)
+        // Saldo kantong disimpan di SharedPreferences, satu berkas untuk tiap akun
+        val username = usernameLogin(requireContext())
+        dataKantong = requireContext().getSharedPreferences("data_kantong_$username", MODE_PRIVATE)
         tampilkanSaldo()
 
         // Ketuk kartu kantong untuk membuka Bottom Sheet transfer

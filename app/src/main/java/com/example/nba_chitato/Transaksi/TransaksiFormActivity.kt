@@ -12,6 +12,7 @@ import com.example.nba_chitato.Data.Api.SupabaseApiClient
 import com.example.nba_chitato.Data.Model.TransaksiModel
 import com.example.nba_chitato.R
 import com.example.nba_chitato.databinding.ActivityTransaksiFormBinding
+import com.example.nba_chitato.usernameLogin
 import kotlinx.coroutines.launch
 
 class TransaksiFormActivity : AppCompatActivity() {
@@ -74,6 +75,7 @@ class TransaksiFormActivity : AppCompatActivity() {
 
             if (judul.isNotBlank() && pihak.isNotBlank() && teksNominal.isNotBlank() && teksNominal.toLong() > 0) {
                 val transaksi = TransaksiModel(
+                    username = usernameLogin(this),
                     judul = judul,
                     pihak = pihak,
                     nominal = teksNominal.toLong(),

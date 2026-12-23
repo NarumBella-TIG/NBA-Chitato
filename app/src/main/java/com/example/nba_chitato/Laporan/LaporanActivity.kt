@@ -17,6 +17,7 @@ import com.example.nba_chitato.R
 import com.example.nba_chitato.bacaWaktu
 import com.example.nba_chitato.databinding.ActivityLaporanBinding
 import com.example.nba_chitato.formatRupiah
+import com.example.nba_chitato.usernameLogin
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -60,11 +61,11 @@ class LaporanActivity : AppCompatActivity() {
         fetchTransaksi()
     }
 
-    // READ: GET /transaksi
+    // READ: GET /transaksi?username=eq.<username>
     private fun fetchTransaksi() {
         lifecycleScope.launch {
             try {
-                val data = SupabaseApiClient.apiService.getTransaksi()
+                val data = SupabaseApiClient.apiService.getTransaksi("eq." + usernameLogin(this@LaporanActivity))
                 semuaTransaksi.clear()
                 semuaTransaksi.addAll(data)
                 tampilkanLaporan()

@@ -31,7 +31,10 @@ interface SupabaseApiService {
     /** ===== Tabel transaksi ===== **/
     @Headers("apikey: $API_KEY", "Accept-Profile: mobile")
     @GET("transaksi")
-    suspend fun getTransaksi(@Query("order") order: String = "created_at.desc"): List<TransaksiModel>
+    suspend fun getTransaksi(
+        @Query("username") username: String, // eq.<username>
+        @Query("order") order: String = "created_at.desc"
+    ): List<TransaksiModel>
 
     @Headers("apikey: $API_KEY", "Content-Profile: mobile")
     @POST("transaksi")
