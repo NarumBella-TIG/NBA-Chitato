@@ -3,6 +3,7 @@ package com.example.nba_chitato
 import android.os.Bundle
 import android.view.MenuItem
 import android.webkit.WebViewClient
+import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -41,6 +42,16 @@ class WebViewActivity : AppCompatActivity() {
         binding.webView.settings.javaScriptEnabled = true
         binding.webView.loadUrl(url)
 
+        // Tombol kembali HP: mundur ke halaman web sebelumnya dulu.
+        // Android 16 ke atas tidak lagi memanggil onBackPressed(), jadi memakai onBackPressedDispatcher.
+        onBackPressedDispatcher.addCallback(this) {
+            if (binding.webView.canGoBack()) {
+                binding.webView.goBack() // Kembali ke halaman sebelumnya
+            } else {
+                finish() // Keluar dari WebViewActivity
+            }
+        }
+
         // Agar Toolbar hide/show saat scroll web
         binding.webView.setOnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
             if (scrollY > oldScrollY) {
@@ -51,24 +62,15 @@ class WebViewActivity : AppCompatActivity() {
         }
     }
 
-    // Tombol back di toolbar
+    // Tombol back di toolbar: langsung tutup halaman web
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             android.R.id.home -> {
-                onBackPressedDispatcher.onBackPressed()
+                finish()
                 true
             }
 
             else -> super.onOptionsItemSelected(item)
-        }
-    }
-
-    // Tombol kembali HP: mundur ke halaman web sebelumnya dulu
-    override fun onBackPressed() {
-        if (binding.webView.canGoBack()) {
-            binding.webView.goBack() // Kembali ke halaman sebelumnya
-        } else {
-            super.onBackPressed() // Keluar dari WebViewActivity
         }
     }
 }
