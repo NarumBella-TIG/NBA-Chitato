@@ -134,4 +134,10 @@ class HargaFragment : Fragment() {
             }
         }
     }
+
+    // Hapus binding saat view dihancurkan untuk mencegah memory leak
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }
