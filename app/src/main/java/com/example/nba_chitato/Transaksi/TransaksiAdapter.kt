@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.nba_chitato.Data.Model.TransaksiModel
 import com.example.nba_chitato.R
+import com.example.nba_chitato.bacaWaktu
 import com.example.nba_chitato.databinding.ItemTransaksiBinding
 import com.example.nba_chitato.formatRupiah
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -18,7 +19,6 @@ class TransaksiAdapter(
 ) : RecyclerView.Adapter<TransaksiAdapter.TransaksiViewHolder>() {
 
     // created_at dari Supabase berformat 2026-12-09T10:21:33, tampil jadi "9 Des"
-    private val formatAsal = SimpleDateFormat("yyyy-MM-dd", Locale.US)
     private val formatTampil = SimpleDateFormat("d MMM", Locale("id", "ID"))
 
     inner class TransaksiViewHolder(val binding: ItemTransaksiBinding) :
@@ -74,8 +74,7 @@ class TransaksiAdapter(
     override fun getItemCount(): Int = transaksi.size
 
     private fun tanggal(createdAt: String?): String {
-        if (createdAt == null || createdAt.length < 10) return ""
-        val date = formatAsal.parse(createdAt.substring(0, 10)) ?: return ""
+        val date = bacaWaktu(createdAt) ?: return ""
         return formatTampil.format(date)
     }
 }
