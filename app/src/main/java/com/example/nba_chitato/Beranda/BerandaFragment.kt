@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
+import com.example.nba_chitato.Laporan.LaporanActivity
 import com.example.nba_chitato.Nota.NotaActivity
 import com.example.nba_chitato.R
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -66,6 +67,12 @@ class BerandaFragment : Fragment() {
         }
         binding.btnMenuHarga.setOnClickListener {
             bottomNav.selectedItemId = R.id.harga
+        }
+
+        // Halaman Laporan Keuangan
+        binding.btnMenuLaporan.setOnClickListener {
+            val intent = Intent(requireContext(), LaporanActivity::class.java)
+            startActivity(intent)
         }
 
         // Halaman Nota & QR (kamera, scan, dan buat QR)

@@ -155,4 +155,16 @@
     <string name="ket_qr">Petani memindai QR ini untuk mencatat penjualan</string>
     <string name="petunjuk_scan">Arahkan kamera ke QR nota</string>
     <string name="tombol_catat_nota">Catat ke Transaksi</string>
+
+    <!-- P15: Laporan Keuangan -->
+    <string name="menu_laporan">Laporan</string>
+    <string name="judul_laporan">Laporan Keuangan</string>
+    <string name="label_selisih">Pemasukan dikurangi pengeluaran</string>
+    <string name="label_pemasukan">Pemasukan</string>
+    <string name="label_pengeluaran">Pengeluaran</string>
+    <string name="periode_bulan_ini">Bulan ini</string>
+    <string name="label_rincian">Rincian per kategori</string>
+    <string name="laporan_kosong">Belum ada transaksi pada periode ini.</string>
+    <string name="aksi_bagikan">Bagikan</string>
+    <string name="aksi_muat_ulang">Muat ulang</string>
 </resources>
