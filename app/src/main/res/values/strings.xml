@@ -183,4 +183,10 @@
     <!-- P15: Bantuan dan Tentang Aplikasi -->
     <string name="judul_bantuan">Bantuan</string>
     <string name="ket_bantuan">Ketuk pertanyaan untuk melihat jawabannya</string>
+    <string name="judul_tentang">Tentang Aplikasi</string>
+    <string name="deskripsi_aplikasi">PalmSys membantu petani sawit mencatat pemasukan dan pengeluaran kebun, membagi dana ke beberapa kantong, memantau harga TBS dan pupuk, serta mencatat penjualan dari nota ber-QR.</string>
+    <string name="label_teknologi">Dibangun dengan</string>
+    <string name="label_tugas">Project Akhir Pemrograman Mobile</string>
+    <string name="ket_tugas">M. Narum Bella · 3 TI F\nPoliteknik Caltex Riau, 2026</string>
+    <string name="tombol_kode">Lihat Kode di GitHub</string>
 </resources>

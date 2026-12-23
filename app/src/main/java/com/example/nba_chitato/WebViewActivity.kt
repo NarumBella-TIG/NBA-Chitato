@@ -24,10 +24,14 @@ class WebViewActivity : AppCompatActivity() {
             insets
         }
 
+        // Alamat dan judul bisa dikirim lewat Intent, bawaannya website BPDP
+        val url = intent.getStringExtra("url") ?: "https://www.bpdp.or.id"
+        val judul = intent.getStringExtra("judul") ?: getString(R.string.judul_web)
+
         // Mengaktifkan toolbar
         setSupportActionBar(binding.toolbar)
         supportActionBar?.apply {
-            title = getString(R.string.judul_web)
+            title = judul
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
             setHomeAsUpIndicator(R.drawable.ic_arrow_back)
@@ -35,7 +39,7 @@ class WebViewActivity : AppCompatActivity() {
 
         binding.webView.webViewClient = WebViewClient()
         binding.webView.settings.javaScriptEnabled = true
-        binding.webView.loadUrl("https://www.bpdp.or.id")
+        binding.webView.loadUrl(url)
 
         // Agar Toolbar hide/show saat scroll web
         binding.webView.setOnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
