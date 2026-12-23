@@ -91,7 +91,10 @@ class TransaksiFragment : Fragment() {
                 semuaTransaksi.addAll(data)
                 terapkanFilter()
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Gagal memuat transaksi dari server", Toast.LENGTH_SHORT).show()
+                // Tidak perlu pesan kalau pengguna sudah pindah halaman saat data masih dimuat
+                if (isResumed) {
+                    Toast.makeText(requireContext(), "Gagal memuat transaksi dari server", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }

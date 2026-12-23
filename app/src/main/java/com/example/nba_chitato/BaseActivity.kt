@@ -28,8 +28,10 @@ class BaseActivity : AppCompatActivity() {
             insets
         }
 
-        // BerandaFragment sebagai fragment default
-        replaceFragment(BerandaFragment())
+        // BerandaFragment sebagai fragment default. Saat layar diputar, fragment terakhir dipulihkan otomatis
+        if (savedInstanceState == null) {
+            replaceFragment(BerandaFragment())
+        }
 
         binding.bottomNavView.setOnItemSelectedListener {
             when (it.itemId) {
