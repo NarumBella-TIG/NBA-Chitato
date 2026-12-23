@@ -12,7 +12,7 @@ Repo ini awalnya berisi latihan Pertemuan 4 dengan topik snack, lalu dikembangka
 
 ## Fitur
 
-- **Akun:** daftar dengan Gmail, login ke tabel `users` di Supabase, status login disimpan di SharedPreferences
+- **Akun:** daftar dengan Gmail, login ke tabel `users` di Supabase, status login disimpan di SharedPreferences. Transaksi dan saldo kantong terpisah untuk tiap akun
 - **Kantong:** tiga kantong dana, pindah dana lewat Bottom Sheet
 - **Transaksi:** tambah, lihat, ubah, hapus (CRUD) dengan filter pemasukan dan pengeluaran
 - **Harga:** harga TBS minggu ini dan CRUD harga pupuk
