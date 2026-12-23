@@ -38,6 +38,11 @@ class LainnyaFragment : Fragment() {
             startActivity(intent)
         }
 
+        binding.btnBantuan.setOnClickListener {
+            val intent = Intent(requireContext(), BantuanActivity::class.java)
+            startActivity(intent)
+        }
+
         binding.btnWebView.setOnClickListener {
             val intent = Intent(requireContext(), WebViewActivity::class.java)
             startActivity(intent)

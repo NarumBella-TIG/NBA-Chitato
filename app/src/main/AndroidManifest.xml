@@ -33,6 +33,9 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".Lainnya.BantuanActivity"
+            android:exported="false" />
+        <activity
             android:name=".Harga.KalkulatorActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
